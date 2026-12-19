@@ -4,6 +4,10 @@
     {
       "source": "/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/story/:slug",
+      "destination": "/index.html"
     }
   ]
 }

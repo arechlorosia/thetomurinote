@@ -1,0 +1,6 @@
+import { del } from '@vercel/blob';
+const token=process.env.TMSN_READ_WRITE_TOKEN||process.env.TMSN_BLOB_READ_WRITE_TOKEN||process.env.TMSN||process.env.BLOB_READ_WRITE_TOKEN;
+const storeId=process.env.TMSN_STORE_ID||process.env.BLOB_STORE_ID;
+function urlsOf(asset){if(typeof asset==='string')return [asset];return asset?[asset.display,asset.thumbnail].filter(Boolean):[]}
+function imageUrls(html){return [...String(html||'').matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map(m=>m[1])}
+export default async function handler(req,res){if(req.method!=='POST')return res.status(405).end();try{const{window:w,archive,asset}=req.body||{};if(!w||!archive||!Array.isArray(archive.windows))return res.status(400).json({error:'Invalid deletion request'});const candidates=[...urlsOf(asset),...imageUrls(w.content)];const used=new Set([...urlsOf(archive.assets?.[archive.menuBackgroundId]),...archive.windows.flatMap(x=>[...urlsOf(archive.assets?.[x.coverId]),...imageUrls(x.content)])]);const removable=[...new Set(candidates)].filter(u=>!used.has(u)&&/^https://[^/]+.public.blob.vercel-storage.com/phosperous-library/images//.test(u));if(removable.length)await del(removable,{token,storeId});return res.status(200).json({deleted:removable.length})}catch(e){console.error(e);return res.status(500).json({error:e.message||'Blob cleanup failed'})}}
