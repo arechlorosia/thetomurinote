@@ -6,7 +6,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/story/:slug",
+      "source": "/story/:path*",
       "destination": "/index.html"
     }
   ]
