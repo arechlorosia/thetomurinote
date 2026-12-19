@@ -1,6 +1,7 @@
 import { put } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
 const blobToken = process.env.TMSN_READ_WRITE_TOKEN || process.env.TMSN_BLOB_READ_WRITE_TOKEN || process.env.TMSN || process.env.BLOB_READ_WRITE_TOKEN;
+const blobStoreId = process.env.TMSN_STORE_ID || process.env.BLOB_STORE_ID;
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -14,7 +15,7 @@ export default async function handler(req, res) {
     const bytes = Buffer.from(match[2], 'base64');
     if (!bytes.length || bytes.length > 2800 * 1024) return res.status(413).json({ error: 'Image must be under 4 MB' });
     const ext = match[1].split('/')[1].replace('jpeg', 'jpg');
-    const blob = await put('phosperous-library/images/' + randomUUID() + '.' + ext, bytes, { access: 'public', addRandomSuffix: false, contentType: match[1], token: blobToken });
+    const blob = await put('phosperous-library/images/' + randomUUID() + '.' + ext, bytes, { access: 'public', addRandomSuffix: false, contentType: match[1], token: blobToken, storeId: blobStoreId });
     return res.status(200).json({ url: blob.url });
   } catch (error) {
     console.error(error);
