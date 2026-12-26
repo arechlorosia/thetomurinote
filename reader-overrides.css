@@ -1,0 +1,253 @@
+
+#reader{isolation:isolate;background:#0c0c0c}
+#reader::before{content:"";position:absolute;z-index:0;inset:-24px;pointer-events:none;background-image:linear-gradient(180deg,rgba(12,12,12,.5),rgba(12,12,12,.68)),var(--workspace-background,none);background-position:center;background-size:cover;filter:blur(22px);transform:scale(1.05)}
+#reader .reader-layout{position:relative;z-index:1;background:transparent!important}#reader .reader-content{background:rgba(12,12,12,.62)!important}
+.reader-window-title{display:none;margin:6px 0 0;font-size:11px;line-height:1.35;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82);text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.reader-window-title.visible{display:block}
+#workspaceTabs{position:relative;z-index:2;margin-top:-10px;padding-top:5px;padding-bottom:8px}
+.ws-image-button.has-preview{padding:0;overflow:hidden}
+.ws-image-button.has-preview .ws-pending{display:block;width:100%;height:100%;border-radius:50%}
+.ws-character-add>.ws-image-button{width:48px;height:48px}
+
+/* Each story and its workspace sections occupy a full-screen page. */
+#reader.reader{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+#reader.reader::backdrop{background:rgba(0,0,0,.72)}
+#createDialog.dialog:not([open]){display:none!important}
+#createDialog.dialog[open]{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:100dvh!important;margin:0!important;padding:20px!important;border:0!important;border-radius:0!important;display:grid;place-items:center;background:rgba(var(--shade-rgb,18,18,23),.96)!important}
+#createDialog.dialog::backdrop{background:rgba(0,0,0,.72)}
+#createDialog .dialog-inner{width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:clamp(18px,4vw,36px);border:1px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(var(--shade-rgb,18,18,23),.72)}
+#reader .reader-layout{height:100dvh!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:0!important}
+#reader .reader-header{min-height:clamp(150px,23vh,250px)!important;max-height:30vh!important;padding-top:46px!important}
+#workspaceTabs{position:sticky!important;top:0;z-index:30;flex:0 0 auto;margin:0!important;padding:10px clamp(14px,4vw,48px)!important;background:rgba(var(--shade-rgb,18,18,23),.72);backdrop-filter:blur(20px)}
+#workspace{flex:1 0 auto!important;min-height:calc(100dvh - clamp(150px,23vh,250px) - 68px)!important;padding:clamp(18px,4vh,44px) clamp(18px,7vw,100px) 110px!important;overflow-y:auto!important;overflow-x:hidden!important}
+#wsBack:not(.ws-hide){position:sticky;top:68px;z-index:20;margin:10px clamp(18px,7vw,100px)!important}
+.reader-layout.is-editor-page .reader-content{min-height:calc(100dvh - 270px)!important;flex:1 0 auto!important}
+#reader .reader-toolbar{position:fixed!important;bottom:max(14px,env(safe-area-inset-bottom))!important}
+.ws-overlay{position:fixed!important;inset:0!important;z-index:150!important;padding:0!important;background:rgba(0,0,0,.72)!important}
+.ws-modal{width:100vw!important;height:100dvh!important;max-height:100dvh!important;padding:clamp(18px,5vw,56px)!important;border:0!important;border-radius:0!important;background:rgba(var(--shade-rgb,18,18,23),.98)!important}
+.ws-character-modal-head{margin:calc(-1 * clamp(18px,5vw,56px)) calc(-1 * clamp(18px,5vw,56px)) 20px!important}
+.ws-modal-cover{width:calc(100% + 2 * clamp(18px,5vw,56px))!important;margin:calc(-1 * clamp(18px,5vw,56px)) calc(-1 * clamp(18px,5vw,56px)) 12px!important;border-radius:0!important}
+.reader-layout.is-editor-page .reader-content{min-height:calc(100dvh - clamp(150px,23vh,250px) - 68px)!important;padding-bottom:120px!important}
+@media(max-width:700px){#reader .reader-header{min-height:clamp(145px,22vh,200px)!important;max-height:24vh!important;padding:42px 56px 8px!important}#workspace{min-height:calc(100dvh - 213px)!important;padding:18px 16px calc(120px + env(safe-area-inset-bottom))!important}.reader-layout.is-editor-page .reader-content{min-height:calc(100dvh - 213px)!important}.ws-modal{padding:18px!important}.ws-character-modal-head{margin:-18px -18px 16px!important}.ws-modal-cover{width:calc(100% + 36px)!important;margin:-18px -18px 10px!important}}
+
+/* Keep the thumbnail ambience behind every scrolled workspace section. */
+#reader.reader{background:transparent!important}
+#reader::before{display:block!important;content:"";position:absolute;z-index:0;inset:-36px;pointer-events:none;background-image:linear-gradient(rgba(12,12,12,.3),rgba(12,12,12,.3)),var(--workspace-background,none)!important;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(32px);transform:scale(1.08)}
+#reader .reader-layout:before{display:none!important}
+#reader .reader-layout{position:relative!important;z-index:1!important;isolation:isolate;background:transparent!important}
+#reader .reader-layout>*{position:relative;z-index:1}
+#reader .reader-header{min-height:clamp(245px,38vh,300px)!important;max-height:none!important;padding:118px 76px 20px!important}
+#reader .reader-header:before{z-index:-2;background-image:var(--reader-cover,none)!important;background-position:center 42%;background-size:cover;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%)!important}
+#reader .reader-header:after{z-index:-1;background:linear-gradient(180deg,rgba(12,12,12,.12),rgba(12,12,12,.2) 64%,transparent 100%)!important}
+#workspaceTabs{background:rgb(var(--shade-rgb,18,18,23))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#reader .reader-actions{top:max(34px,calc(env(safe-area-inset-top) + 24px))!important;right:max(34px,calc(env(safe-area-inset-right) + 24px))!important}
+@media(max-width:700px){#reader .reader-header{min-height:245px!important;padding:108px 58px 18px!important}#reader .reader-actions{top:max(32px,calc(env(safe-area-inset-top) + 22px))!important;right:max(32px,calc(env(safe-area-inset-right) + 22px))!important}}
+
+
+.reader-header:before{opacity:calc(1 - var(--reader-scroll-progress,0));transition:opacity .08s linear}
+.reader-header:after{opacity:calc(1 - var(--reader-scroll-progress,0)*.72);transition:opacity .08s linear}
+.reader-title,.reader-window-title{z-index:110;position:relative}
+.reader-window-title{margin:2px 0 0;font-size:12px;line-height:1.2;text-shadow:0 2px 14px #000;opacity:.9}
+.reader.is-scrolled .reader-window-title{position:fixed!important;left:var(--compact-title-left,22px)!important;top:var(--compact-subtitle-top,44px)!important;z-index:110;font-size:11px}
+.reader-content{flex:1 0 auto;min-height:100%;border-radius:22px 22px 0 0;padding-bottom:110px}
+@media(max-width:700px){.reader{height:94vh;max-height:94vh;border-radius:18px 18px 0 0}.reader-content{min-height:100%;border-radius:20px 20px 0 0}}
+
+.reader-layout{position:relative!important;isolation:isolate;background:transparent!important}.reader-layout:before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:min(78vh,640px);min-height:360px;background-image:var(--reader-cover,none);background-position:center 42%;background-size:cover;background-repeat:no-repeat;mask-image:linear-gradient(to bottom,#000 0%,#000 34%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 34%,transparent 100%);pointer-events:none}.reader-header:before{background-image:none!important;mask-image:none!important;-webkit-mask-image:none!important}.reader-header:after{background:linear-gradient(180deg,rgba(var(--shade-rgb),.08),rgba(var(--shade-rgb),.12) 62%,transparent 100%)}.reader-content{background:transparent!important}
+.reader-layout #story{background:transparent!important}
+#reader::before{display:none!important}#reader{backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%)}#reader .reader-content{background:transparent!important}
+
+/* Keep workspace navigation clear and let page content scroll without visible tracks. */
+#workspaceTabs{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+*{scrollbar-width:none!important;scrollbar-color:transparent transparent!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* The chapter return control sits in normal flow directly under its cover header. */
+#wsBack:not(.ws-hide){position:relative!important;top:auto!important;z-index:5!important;align-self:flex-start!important;margin:0 clamp(20px,7vw,78px) 4px!important}
+.reader-layout.is-editor-page #story{padding-top:12px!important}
+.reader-subtitle[contenteditable="true"]{cursor:text}
+.reader-subtitle[contenteditable="true"]:focus{outline:1px solid rgba(255,255,255,.24);outline-offset:5px;border-radius:3px}
+.reader-window-title.visible{display:none}
+.reader.is-scrolled .reader-window-title.visible{display:block}
+.reader.is-scrolled .reader-window-title{left:var(--compact-parent-left,var(--compact-title-left,22px))!important;top:var(--compact-subtitle-top,46px)!important}
+.reader.is-scrolled .reader-window-title.visible{transform:translateX(12px)}
+
+/* Extend the active cover behind the navigation and start of workspace pages. */
+#reader .reader-layout:before{display:block!important;content:""!important;position:absolute!important;z-index:-1!important;top:0!important;left:0!important;right:0!important;height:100dvh!important;min-height:100dvh!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%)!important}
+#reader .reader-header:before{background-image:none!important;mask-image:none!important;-webkit-mask-image:none!important}
+#reader .reader-header:after{background:transparent!important}
+
+/* Use the active cover thumbnail for the full-page blurred ambience. */
+#reader.reader{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#reader.reader:before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;inset:-42px!important;pointer-events:none!important;background-image:linear-gradient(rgba(12,12,12,.18),rgba(12,12,12,.34)),var(--workspace-background,none)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:blur(30px)!important;transform:scale(1.08)!important}
+@media(max-width:700px){#reader .reader-layout:before{height:100dvh!important;min-height:100dvh!important}}
+
+/* Keep reader chrome and writing controls above scrolling workspace cards. */
+#reader .reader-header{position:relative!important;z-index:180!important}
+#reader .reader-actions{position:fixed!important;z-index:300!important}
+#reader #workspaceTabs{position:sticky!important;z-index:160!important}
+#reader .reader-toolbar{position:fixed!important;z-index:320!important}
+#reader #workspace{position:relative!important;z-index:1!important}
+#reader .reader-subtitle{position:relative;text-shadow:0 3px 18px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,.98),0 0 30px rgba(0,0,0,.78)!important}
+#reader #workspaceTabs>button{text-shadow:0 2px 8px rgba(0,0,0,.85);box-shadow:0 5px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+#reader #workspace .ws-form .ws-icon-button,#reader #workspace .ws-form .ws-input,#reader #workspace .ws-form .ws-send-button{filter:drop-shadow(0 4px 10px rgba(0,0,0,.78))}
+#reader #workspace .ws-form .ws-input{box-shadow:0 5px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)}
+#reader .reader-actions .icon-button{box-shadow:0 5px 18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18);text-shadow:0 2px 8px rgba(0,0,0,.9)}
+
+/* Character creation uses its own row, so give those controls the same depth. */
+#reader .ws-character-add>.ws-image-button,
+#reader .ws-character-add>.ws-input,
+#reader .ws-character-add>.ws-icon-button{filter:drop-shadow(0 5px 12px rgba(0,0,0,.82));box-shadow:0 5px 18px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.12)}
+#reader .ws-character-add>.ws-input{background:rgba(var(--shade-rgb,18,18,23),.55)}
+
+/* Keep workspace tabs in normal flow until scrolling, then dock them above the bottom edge. */
+#reader.is-scrolled #workspaceTabs{position:fixed!important;top:auto!important;right:auto!important;bottom:max(28px,calc(env(safe-area-inset-bottom) + 24px))!important;left:50%!important;z-index:280!important;width:max-content!important;max-width:calc(100vw - 28px)!important;transform:translateX(-50%)!important;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;margin:0!important;padding:9px clamp(10px,2vw,18px)!important;gap:clamp(5px,1vw,10px)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;background:rgba(var(--shade-rgb,18,18,23),.52)!important;box-shadow:0 10px 34px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.14)!important;backdrop-filter:blur(22px) saturate(135%)!important;-webkit-backdrop-filter:blur(22px) saturate(135%)!important}
+#reader.is-scrolled #workspaceTabs>button{box-shadow:0 4px 12px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.12)}
+@media(max-width:700px){#reader.is-scrolled #workspaceTabs{bottom:max(22px,calc(env(safe-area-inset-bottom) + 18px))!important;padding:7px 9px!important;gap:4px!important}#reader.is-scrolled #workspaceTabs>button{min-height:38px;padding:7px 10px;font-size:.82rem}}
+
+/* Let the main menu background show through the add-window dialog as a blur. */
+#createDialog.dialog[open]{isolation:isolate!important;overflow:hidden!important;background:transparent!important}
+#createDialog.dialog[open]::before{content:"";position:absolute;z-index:-1;inset:-32px;pointer-events:none;background-image:linear-gradient(rgba(12,12,12,.56),rgba(12,12,12,.68)),var(--user-background,none);background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(24px);transform:scale(1.06)}
+#createDialog .dialog-inner{position:relative;z-index:1;background:rgba(var(--shade-rgb,18,18,23),.48)!important;backdrop-filter:blur(24px) saturate(135%)!important;-webkit-backdrop-filter:blur(24px) saturate(135%)!important;box-shadow:0 24px 90px rgba(0,0,0,.46)}
+@media(max-width:700px){#wsBack:not(.ws-hide){margin:0 18px 4px!important}.reader-layout.is-editor-page #story{padding-top:10px!important}}
+
+/* Give the character name field a tight edge shadow without depth or an inset glow. */
+#reader #workspace .ws-character-add>.ws-input{filter:none!important;box-shadow:0 0 0 1px rgba(0,0,0,.72)!important}
+
+/* Character name field: transparent glass with a white edge and soft outer glow. */
+#reader #workspace .ws-character-add>.ws-input{background:transparent!important;background-color:transparent!important;background-image:none!important;border-color:rgba(255,255,255,.8)!important;box-shadow:0 0 0 1px rgba(255,255,255,.38),0 0 14px rgba(255,255,255,.26)!important;filter:none!important}
+#reader #workspace .ws-character-add>.ws-input:focus{border-color:#fff!important;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 16px rgba(255,255,255,.34)!important}
+/* Match the soft frosted composer field: light tint, fine pale edge, restrained glow. */
+#reader #workspace .ws-character-add>.ws-input{background:rgba(var(--shade-rgb,18,18,23),.2)!important;background-image:none!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.3)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 10px rgba(255,255,255,.12)!important;filter:none!important}
+#reader #workspace .ws-character-add>.ws-input:focus{background:rgba(var(--shade-rgb,18,18,23),.2)!important;border-color:rgba(255,255,255,.42)!important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 12px rgba(255,255,255,.15)!important}
+/* Keep the frosted tint but show the background sharply through the field. */
+#reader #workspace .ws-character-add>.ws-input{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Keep the edge definition only; remove any shadow spilling into the field. */
+#reader #workspace .ws-character-add>.ws-input{box-shadow:0 0 0 1px rgba(255,255,255,.16)!important}
+#reader #workspace .ws-character-add>.ws-input:focus{box-shadow:0 0 0 1px rgba(255,255,255,.22)!important}
+/* Match the Lobby Make a post input styling exactly. */
+#reader #workspace .ws-character-add>.ws-input{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.78))!important;box-shadow:0 5px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)!important}
+@media(max-width:760px){#reader.reader:before{display:none!important;filter:none!important;transform:none!important}#reader .reader-header,#reader .reader-header:before,#reader .reader-header:after{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+#reader #workspace .ws-character-add>.ws-input:focus{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.18)!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.78))!important;box-shadow:0 5px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1)!important}
+
+/* Chapter note layout and writing toolbar refinements. */
+#reader.is-editor-page #workspaceTabs{display:none!important}
+#reader .reader-toolbar .tool-group:first-child{gap:8px}
+#reader .reader-toolbar .tool{border-radius:16px}
+#reader .reader-toolbar .tool-group:first-child .tool{width:36px;height:36px;min-width:36px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.06)}
+#reader .reader-toolbar .tool-group:first-child .tool:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+#reader.is-editor-page.is-scrolled .reader-title{margin-top:12px}
+#reader.is-editor-page.is-scrolled .reader-window-title{top:calc(var(--compact-subtitle-top,46px) + 12px)!important}
+/* The editor state belongs to .reader-layout, not the dialog. */
+#reader .reader-layout.is-editor-page #workspaceTabs{display:none!important}
+#reader.is-scrolled .reader-layout.is-editor-page .reader-title{margin-top:12px!important}
+#reader.is-scrolled .reader-layout.is-editor-page .reader-window-title{top:calc(var(--compact-subtitle-top,46px) + 12px)!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:first-child{gap:9px!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool{border-radius:16px!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:first-child .tool{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:50%!important;background:rgba(255,255,255,.06)!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:first-child .tool:hover{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.34)!important}
+/* Show the Bold and Italic buttons without their group container. */
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:first-child{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+/* Round the size and label containers more strongly. */
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:nth-child(2),
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:nth-child(3){border-radius:24px!important}
+
+/* Sliding selected pills for text size and paragraph alignment. */
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group{position:relative;display:flex;align-items:center;gap:2px;padding:4px 6px!important;border-radius:999px!important;overflow:hidden}
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group .tool-selection-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:6px;width:calc((100% - 12px)/3);border-radius:999px;background:rgba(0,0,0,.58);transition:transform .22s cubic-bezier(.2,.75,.25,1);transform:translateX(calc(var(--active-index,0)*100%));pointer-events:none}
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group .tool{position:relative;z-index:1;flex:1;min-width:42px;height:36px;padding:0 9px;border:0!important;border-radius:999px!important;background:transparent!important;transition:color .18s}
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group .tool[aria-pressed="true"]{color:#fff}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-mark{display:inline-block;font-weight:650;line-height:1}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-small{font-size:13px}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-medium{font-size:17px}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-large{font-size:21px}
+#reader .reader-layout.is-editor-page .reader-toolbar .align-tool-group .tool{min-width:40px;padding:0 8px}
+#reader .reader-layout.is-editor-page .reader-toolbar .align-tool-group svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:nth-child(3),
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:nth-child(4){border-radius:24px!important}
+@media(prefers-reduced-motion:reduce){#reader .reader-layout.is-editor-page .reader-toolbar .tool-selection-pill{transition:none}}
+
+/* Compact segmented controls while preserving legible icons. */
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group{padding:2px 6px!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group .tool{height:30px!important;min-width:38px!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .segmented-group .tool-selection-pill{top:3px;bottom:3px}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-small{font-size:11px}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-medium{font-size:14px}
+#reader .reader-layout.is-editor-page .reader-toolbar .size-large{font-size:17px}
+#reader .reader-layout.is-editor-page .reader-toolbar .align-tool-group svg{width:15px;height:15px}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:first-child .tool{transition:background .18s,border-color .18s,color .18s}
+#reader .reader-layout.is-editor-page .reader-toolbar .tool-group:first-child .tool.is-active{background:rgba(0,0,0,.62)!important;border-color:rgba(255,255,255,.3)!important;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+/* Match the picture and label controls to the compact segmented control height. */
+#reader .reader-layout.is-editor-page .reader-toolbar .label-tool-group{height:36px!important;min-height:36px!important;padding:2px 6px!important;border-radius:20px!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .label-tool-group .labels-strip{height:30px!important;min-height:30px!important;line-height:1}
+#reader .reader-layout.is-editor-page .reader-toolbar .picture-round{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important}
+#reader .reader-layout.is-editor-page .reader-toolbar .picture-round svg{width:17px!important;height:17px!important}
+#reader.reader:before{filter:none!important;transform:none!important}
+@media(max-width:760px){#reader.reader:before{filter:none!important;transform:none!important}#reader::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+#reader.reader:before{filter:none!important;transform:none!important}
+@media(max-width:760px){html body #reader.reader:before{filter:none!important;transform:none!important}html body #reader::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(max-width:760px){html body #reader .reader-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+@media(max-width:760px){html body #reader.reader:before{filter:none!important;transform:none!important}html body #reader::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+@media(max-width:760px){html body #reader .reader-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html body #reader.reader:before{display:none!important;filter:none!important;transform:none!important}}
+
+/* Keep the chapter header clear and blur only the thumbnail behind its content section. */
+html body #reader .reader-layout.is-editor-page{background:transparent!important}
+html body #reader .reader-layout.is-editor-page .reader-content{position:relative!important;isolation:isolate!important;background:transparent!important;overflow:hidden!important}
+html body #reader .reader-layout.is-editor-page .reader-content::before{content:""!important;position:absolute!important;z-index:-1!important;inset:-26px!important;pointer-events:none!important;background-image:linear-gradient(rgba(12,12,12,.18),rgba(12,12,12,.34)),var(--workspace-background,none)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:blur(24px)!important}
+
+/* Keep a sharp header cover that fades into the blurred thumbnail across the full reader. */
+html body #reader.reader{isolation:isolate!important;background:transparent!important;overflow:hidden!important}
+html body #reader.reader::before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;inset:-30px!important;pointer-events:none!important;background-image:linear-gradient(rgba(12,12,12,.16),rgba(12,12,12,.3)),var(--workspace-background,none)!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:blur(26px)!important;transform:scale(1.06)!important}
+html body #reader .reader-layout{position:relative!important;z-index:1!important;isolation:isolate!important;background:transparent!important}
+html body #reader .reader-layout::before{display:none!important}
+html body #reader .reader-header{isolation:isolate!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #reader .reader-header{z-index:180!important;overflow:visible!important}
+html body #reader .reader-header::before{top:0!important;right:0!important;bottom:-112px!important;left:0!important;z-index:-2!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;mask-image:linear-gradient(to bottom,#000 0%,#000 80%,rgba(0,0,0,.75) 90%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,rgba(0,0,0,.75) 90%,transparent 100%)!important}
+html body #reader .reader-header::after{z-index:-1!important;background:linear-gradient(to bottom,rgba(12,12,12,.12),rgba(12,12,12,.2) 55%,transparent 100%)!important}
+html body #reader #workspace,html body #reader .reader-content{background:transparent!important}
+
+/* Fade only the cover layer; keep navigation and reader content fully opaque. */
+html body #reader .reader-header::before{content:none!important}
+html body #reader .reader-layout{isolation:isolate!important}
+html body #reader.reader::after{display:block!important;content:""!important;position:absolute!important;z-index:1!important;top:0!important;right:0!important;left:0!important;height:min(488px,100%)!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important}
+html body #reader .reader-layout::after{display:none!important}
+html body #reader .reader-layout{z-index:2!important}
+html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
+
+/* Keep every chapter control inside narrow mobile viewports. */
+@media(max-width:700px){
+  html body #reader .reader-layout.is-editor-page .reader-toolbar{left:50%!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:4px!important;padding:4px!important;transform:translateX(-50%)!important;overflow:visible!important}
+  html body #reader .reader-layout.is-editor-page .reader-toolbar>.tool-group,html body #reader .reader-layout.is-editor-page .reader-toolbar>.picture-round{flex:0 0 auto!important;min-width:0!important}
+}
+
+/* Keep every chapter toolbar group inside narrow Android viewports. */
+@media(max-width:700px){
+  html body #reader .reader-toolbar{left:50%!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:calc(100vw - 12px)!important;max-width:calc(100vw - 12px)!important;box-sizing:border-box!important;transform:translateX(-50%)!important;transform-origin:center bottom!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:center!important;gap:5px!important;white-space:normal!important;padding:4px!important;overflow:visible!important}
+  html body #reader .reader-toolbar>.tool-group{flex:0 0 auto!important;max-width:100%!important;padding:2px 5px!important;gap:2px!important}
+}
+
+/* Static edge vignette: darken only the top and bottom of the viewport. */
+html body #reader.reader::after{display:block!important;content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(to bottom,rgba(0,0,0,.44) 0%,rgba(0,0,0,.18) 8%,transparent 21%,transparent 79%,rgba(0,0,0,.18) 92%,rgba(0,0,0,.42) 100%)!important;mask:none!important;-webkit-mask:none!important}
+
+/* Chapter formatting controls belong only to the chapter notepad. */
+html body #reader .reader-layout:not(.is-editor-page) .reader-toolbar{display:none!important}
+html body #reader .reader-layout.is-editor-page .reader-toolbar{display:flex!important}
+
+/* Keep the mobile workspace tabs reachable from the left edge and dock actions to the corner. */
+@media(max-width:700px){
+  html body #reader #workspaceTabs{box-sizing:border-box!important;align-self:flex-start!important;width:max-content!important;max-width:calc(100vw - 24px)!important;margin-left:12px!important;justify-content:flex-start!important;align-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;padding-left:9px!important;padding-right:9px!important;gap:6px!important}
+  html body #reader #workspaceTabs>button{min-height:38px!important;padding:7px 10px!important;font-size:.82rem!important}
+  html body #reader.is-scrolled #workspaceTabs{left:12px!important;right:auto!important;width:max-content!important;max-width:calc(100vw - 24px)!important;margin-left:0!important;transform:none!important;justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important}
+  html body #reader .reader-actions{top:max(12px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important;left:auto!important;inset-inline-start:auto!important;inset-inline-end:max(12px,env(safe-area-inset-right))!important}
+}
+html body #reader .reader-layout>#workspaceTabs{z-index:1!important}
+html body #reader .reader-layout.is-editor-page .reader-content::before{display:none!important;content:none!important}
+html body #reader .reader-layout.is-editor-page .reader-content{background:transparent!important}
+
+/* Let the sharp cover move with the scrolling header, while the blurred cover stays fixed. */
+html body #reader.reader::after{display:block!important;content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(to bottom,rgba(0,0,0,.44) 0%,rgba(0,0,0,.18) 8%,transparent 21%,transparent 79%,rgba(0,0,0,.18) 92%,rgba(0,0,0,.42) 100%)!important;mask:none!important;-webkit-mask:none!important}
+html body #reader .reader-layout{isolation:isolate!important}
+html body #reader .reader-layout::before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;top:0!important;left:0!important;right:0!important;height:min(586px,100dvh)!important;min-height:0!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important}
+html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
+
