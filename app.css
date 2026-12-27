@@ -47,3 +47,5 @@ html.opening-story body{visibility:hidden}
 button,a,[role="button"],input[type="button"],input[type="submit"]{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 p,article,.content,.reader-content,[contenteditable="true"],input,textarea{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none}
+
+.card-drag-cursor{position:absolute;z-index:8;top:9px;left:50%;width:24px;height:5px;border-radius:5px;background:rgba(255,255,255,.9);box-shadow:0 0 12px rgba(255,255,255,.75);opacity:0;transform:translateX(-50%);pointer-events:none}.card-dragging .card-drag-cursor,.card-drop-target .card-drag-cursor{opacity:0}.card-drop-target .card-drag-cursor{opacity:1}.window.card-dragging{touch-action:none}.window.card-dragging,.window.card-drop-target{transition:none!important}.window.card-dragging{cursor:grabbing}

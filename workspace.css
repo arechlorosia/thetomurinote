@@ -81,3 +81,32 @@
 @media(max-width:760px){.ws-post,.ws-chapter,.ws-char{content-visibility:auto;contain-intrinsic-size:auto 150px}}
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#workspace *,#workspace *::before,#workspace *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:700px){.ws-timeline-row,.ws-timeline-children{gap:16px}.ws-timeline-lane{min-width:160px;flex-basis:240px}.ws-timeline-entry{gap:6px}.ws-timeline-child-add{width:36px;height:36px}.ws-timeline-box{min-height:116px;padding:12px}.ws-timeline-box h3,.ws-timeline-box p,.ws-timeline-box small{margin-left:22%}}
+
+/* Idea and Encyclopedia sticky note masonry */
+#workspace[data-page=Idea],#workspace[data-page=Encyclopedia]{display:block;column-width:230px;column-count:4;column-gap:14px;padding:14px clamp(16px,5vw,64px) 120px}
+#workspace[data-page=Idea]>.ws-post,#workspace[data-page=Encyclopedia]>.ws-post{display:inline-block;position:relative;vertical-align:top;width:100%;break-inside:avoid;margin:0 0 14px;padding:18px 54px 15px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(var(--shade-rgb,18,18,23),.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 25px rgba(0,0,0,.12);animation:none}
+#workspace[data-page=Idea]>.ws-post-composer,#workspace[data-page=Encyclopedia]>.ws-post-composer{display:flex;column-span:all;margin:0 0 16px;padding:10px 14px;background:rgba(var(--shade-rgb,18,18,23),.3)}
+#workspace[data-page=Idea] .ws-item-actions,#workspace[data-page=Encyclopedia] .ws-item-actions{position:absolute;top:7px;right:8px;display:flex;gap:2px}
+#workspace[data-page=Idea] .ws-item-actions .ws-icon-button,#workspace[data-page=Encyclopedia] .ws-item-actions .ws-icon-button{width:34px;height:34px}
+#workspace[data-page=Idea] .ws-post-text,#workspace[data-page=Encyclopedia] .ws-post-text{margin:4px 0;overflow-wrap:anywhere}
+#workspace .ws-comment-form[hidden]{display:none!important}
+#workspace[data-page=Idea] .ws-comment-form{margin:14px 0 0}
+#workspace[data-page=Idea] .ws-post-image,#workspace[data-page=Encyclopedia] .ws-post-image{width:100%;max-width:100%;height:auto;max-height:340px;object-fit:cover;margin:10px 0 2px;border-radius:11px}
+@media(max-width:980px){#workspace[data-page=Idea],#workspace[data-page=Encyclopedia]{column-count:3}}
+@media(max-width:700px){#workspace[data-page=Idea],#workspace[data-page=Encyclopedia]{column-count:2;padding-inline:12px;column-gap:10px}#workspace[data-page=Idea]>.ws-post,#workspace[data-page=Encyclopedia]>.ws-post{margin-bottom:10px;padding:15px 42px 12px 12px}#workspace[data-page=Idea] .ws-item-actions .ws-icon-button,#workspace[data-page=Encyclopedia] .ws-item-actions .ws-icon-button{width:30px;height:30px}}
+@media(max-width:400px){#workspace[data-page=Idea],#workspace[data-page=Encyclopedia]{column-count:1}}
+
+#workspace[data-page=Encyclopedia] .ws-comments-toggle{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;padding:2px 0;border:0;background:transparent;color:rgba(255,255,255,.88);font:inherit;font-size:.78rem;line-height:1;cursor:pointer}
+#workspace[data-page=Encyclopedia] .ws-comments-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#workspace[data-page=Encyclopedia] .ws-comments-toggle:hover{color:#fff;background:transparent}
+#workspace[data-page=Encyclopedia] .ws-comment-form{margin:11px 0 0}
+#workspace[data-page=Encyclopedia] .ws-comment-form .ws-input{background:rgba(255,255,255,.045);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Minimal comment controls and transparent Idea/Encyclopedia composer */
+#workspace[data-page=Idea]>.ws-post-composer,#workspace[data-page=Encyclopedia]>.ws-post-composer{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important}
+#workspace[data-page=Idea] .ws-comments-toggle,#workspace[data-page=Encyclopedia] .ws-comments-toggle{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0;padding:2px 0;border:0;background:transparent;color:rgba(255,255,255,.88);font:inherit;font-size:.78rem;line-height:1;cursor:pointer;box-shadow:none}
+#workspace[data-page=Idea] .ws-comments-toggle svg,#workspace[data-page=Encyclopedia] .ws-comments-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#workspace[data-page=Idea] .ws-comments-toggle:hover,#workspace[data-page=Encyclopedia] .ws-comments-toggle:hover,#workspace[data-page=Idea] .ws-comments-toggle.active,#workspace[data-page=Encyclopedia] .ws-comments-toggle.active{color:#fff;background:transparent;border:0}
+#workspace[data-page=Idea] .ws-comment-form,#workspace[data-page=Encyclopedia] .ws-comment-form{margin:11px 0 0}
+#workspace[data-page=Idea] .ws-comment-form .ws-input,#workspace[data-page=Encyclopedia] .ws-comment-form .ws-input{background:rgba(255,255,255,.045);backdrop-filter:none;-webkit-backdrop-filter:none}
+#workspace[data-page=Idea] .ws-comments-list[hidden],#workspace[data-page=Encyclopedia] .ws-comments-list[hidden]{display:none!important}
