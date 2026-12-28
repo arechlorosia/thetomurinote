@@ -110,3 +110,15 @@
 #workspace[data-page=Idea] .ws-comment-form,#workspace[data-page=Encyclopedia] .ws-comment-form{margin:11px 0 0}
 #workspace[data-page=Idea] .ws-comment-form .ws-input,#workspace[data-page=Encyclopedia] .ws-comment-form .ws-input{background:rgba(255,255,255,.045);backdrop-filter:none;-webkit-backdrop-filter:none}
 #workspace[data-page=Idea] .ws-comments-list[hidden],#workspace[data-page=Encyclopedia] .ws-comments-list[hidden]{display:none!important}
+
+/* Chapters use the same image card treatment as Character column cards. */
+.ws-chapter-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(145px,190px));gap:12px;align-items:start}
+.ws-chapter-grid .ws-chapter-card{position:relative;min-height:275px;overflow:hidden;padding:0;border-radius:22px;cursor:pointer}
+.ws-chapter-grid .ws-chapter-card>.ws-img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;border-radius:inherit;mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%)}
+.ws-chapter-grid .ws-chapter-card>.ws-char-summary{position:absolute;z-index:1;right:12px;bottom:10px;left:12px}
+.ws-chapter-grid .ws-chapter-card>.ws-char-summary h3,.ws-chapter-grid .ws-chapter-card>.ws-char-summary p{text-shadow:0 2px 12px #000}
+.ws-chapter-grid .ws-chapter-card>.ws-item-actions{position:absolute;z-index:3;top:8px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .2s ease}
+.ws-chapter-grid .ws-chapter-card:hover>.ws-item-actions,.ws-chapter-grid .ws-chapter-card:focus-within>.ws-item-actions{opacity:1}
+@media(max-width:620px){.ws-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ws-chapter-grid .ws-chapter-card{min-height:230px}}
+
+.ws-integration-note{column-span:all;text-align:center;margin:0 0 18px;color:rgba(255,255,255,.68);font-size:.76rem;letter-spacing:.04em}
