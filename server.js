@@ -16,6 +16,7 @@ const contentTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.avif': 'image/avif'
 };
@@ -70,6 +71,7 @@ async function handleStatic(req, res, pathname) {
   if (pathname === '/' || pathname.startsWith('/story/')) relative = 'index.html';
   else if (['/index.html', '/app.css', '/reader-overrides.css', '/workspace.css', '/app.js', '/workspace.js', '/violet.jpg'].includes(pathname)) relative = pathname.slice(1);
   else if (/^\/local-uploads\/[0-9a-f-]+-(?:display|thumb)\.(?:jpg|avif)$/i.test(pathname)) relative = pathname.slice(1);
+  else if (pathname.startsWith('/@vercel/speed-insights')) relative = 'node_modules/@vercel/speed-insights' + pathname.slice('/@vercel/speed-insights'.length);
   else { res.writeHead(404).end(); return; }
 
   const file = resolve(root, relative);
@@ -84,9 +86,9 @@ async function handleStatic(req, res, pathname) {
     }
     res.setHeader('Content-Type', contentTypes[extname(file)] || 'application/octet-stream');
     res.setHeader('Vary', 'Accept-Encoding');
-    const isCode = /\.(?:html|css|js)$/i.test(relative);
+    const isCode = /\.(?:html|css|js|mjs)$/i.test(relative);
     res.setHeader('Cache-Control', isCode ? 'no-cache, must-revalidate' : 'public, max-age=86400, stale-while-revalidate=604800');
-    const isCompressible = /\.(?:html|css|js)$/i.test(relative);
+    const isCompressible = /\.(?:html|css|js|mjs)$/i.test(relative);
     const acceptsGzip = isCompressible && /\bgzip\b/.test(req.headers['accept-encoding'] || '');
     if (acceptsGzip) {
       res.setHeader('Content-Encoding', 'gzip');
