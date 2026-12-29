@@ -1,5 +1,5 @@
 import { list, put } from '@vercel/blob';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { useBlobStorage } from './storage-mode.js';
@@ -32,7 +32,21 @@ export default async function handler(req, res) {
     if (req.method === 'PUT') {
       const data = req.body;
       if (!data || !Array.isArray(data.windows) || !data.assets || typeof data.assets !== 'object') return res.status(400).json({ error: 'Invalid archive format' });
-      if (local) { await mkdir(dirname(localArchive), { recursive: true }); await writeFile(localArchive, JSON.stringify(data, null, 2), 'utf8'); return res.status(200).json({ ok: true, local: true }); }
+      if (local) {
+        await mkdir(dirname(localArchive), { recursive: true });
+        try {
+          const current = JSON.parse(await readFile(localArchive, 'utf8'));
+          const currentTime = Date.parse(current.updatedAt || '') || 0;
+          const incomingTime = Date.parse(data.updatedAt || '') || 0;
+          if (currentTime > incomingTime) return res.status(409).json({ error: 'Local archive is newer; reload before saving', currentUpdatedAt: current.updatedAt });
+          if (richness(current) > richness(data) && richness(data) <= 1) return res.status(409).json({ error: 'Refusing to replace populated local archive with an empty archive' });
+          const backupDir = join(dirname(localArchive), 'local-archive-backups');
+          await mkdir(backupDir, { recursive: true });
+          await copyFile(localArchive, join(backupDir, `archive-${Date.now()}.json`));
+        } catch (error) { if (error.code !== 'ENOENT') throw error; }
+        await writeFile(localArchive, JSON.stringify(data, null, 2), 'utf8');
+        return res.status(200).json({ ok: true, local: true });
+      }
       const existing = await list({ prefix: ARCHIVE_PATH, limit: 10, token: blobToken, storeId: blobStoreId });
       const currentBlob = existing.blobs.find(blob => blob.pathname === ARCHIVE_PATH);
       if (currentBlob) {
