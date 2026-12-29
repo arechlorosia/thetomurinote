@@ -273,6 +273,11 @@ html body #reader.is-scrolled .reader-title{position:fixed!important;left:28px!i
 html body #reader.is-scrolled .reader-title:before{position:static!important;flex:0 0 26px!important;width:26px!important;height:26px!important;margin:0!important;transform:none!important;opacity:1!important}
 @media(max-width:700px){html body #reader.is-scrolled .reader-title{left:16px!important;top:max(14px,env(safe-area-inset-top) + 4px)!important;font-size:clamp(17px,2vw,23px)!important}}
 
+/* Keep compact chapter and parent titles aligned to the same text edge. */
+html body #reader.is-scrolled .reader-title{left:clamp(28px,4vw,56px)!important}
+html body #reader.is-scrolled .reader-window-title.visible{position:fixed!important;left:calc(clamp(28px,4vw,56px) + 36px)!important;top:82px!important;transform:none!important;z-index:2147483646!important;text-align:left!important;margin-top:8px!important}
+@media(max-width:700px){html body #reader.is-scrolled .reader-title{left:16px!important}html body #reader.is-scrolled .reader-window-title.visible{left:52px!important;top:max(58px,calc(env(safe-area-inset-top) + 46px))!important;margin-top:2px!important}}
+
 /* Workspace navigation is only for the page view and disappears inside editors and dialogs. */
 html body #reader .reader-layout:has(.ws-overlay) #workspaceTabs{display:none!important}
 html body #reader .reader-layout.is-editor-page #workspaceTabs{display:none!important}
@@ -283,3 +288,13 @@ html body #reader .reader-layout{isolation:isolate!important}
 html body #reader .reader-layout::before{display:block!important;content:""!important;position:absolute!important;z-index:0!important;top:0!important;left:0!important;right:0!important;height:min(586px,100dvh)!important;min-height:0!important;pointer-events:none!important;background-image:var(--reader-cover,none)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.84) 74%,rgba(0,0,0,.52) 88%,transparent 100%)!important}
 html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
 
+
+/* Final mobile compact header spacing. */
+@media(max-width:700px){
+  html body #reader.is-scrolled .reader-window-title.visible{
+    left:52px!important;
+    top:58px!important;
+    margin-top:0!important;
+    line-height:1.1!important;
+  }
+}
