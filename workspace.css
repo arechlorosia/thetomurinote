@@ -82,6 +82,12 @@
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#workspace *,#workspace *::before,#workspace *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:700px){.ws-timeline-row,.ws-timeline-children{gap:16px}.ws-timeline-lane{min-width:160px;flex-basis:240px}.ws-timeline-entry{gap:6px}.ws-timeline-child-add{width:36px;height:36px}.ws-timeline-box{min-height:116px;padding:12px}.ws-timeline-box h3,.ws-timeline-box p,.ws-timeline-box small{margin-left:22%}}
 
+/* Chapter cards keep a stable width and align their copy to the card edge. */
+.ws-chapter-grid{grid-template-columns:repeat(auto-fill,190px)!important;justify-content:start!important}
+.ws-chapter-grid .ws-chapter-card,.ws-chapter-grid .ws-add-chapter-card{width:190px!important;min-width:190px!important;max-width:190px!important}
+.ws-chapter-grid .ws-chapter-card>.ws-char-summary{left:10px!important;right:10px!important;width:auto!important;margin:0!important;text-align:left!important;transform:none!important}
+@media(max-width:620px){.ws-chapter-grid{grid-template-columns:repeat(auto-fill,190px)!important;justify-content:start!important}.ws-chapter-grid .ws-chapter-card,.ws-chapter-grid .ws-add-chapter-card{width:190px!important;min-width:190px!important;max-width:190px!important}}
+
 /* Idea and Encyclopedia sticky note masonry */
 #workspace[data-page=Idea],#workspace[data-page=Encyclopedia]{display:block;column-width:230px;column-count:4;column-gap:14px;padding:14px clamp(16px,5vw,64px) 120px}
 #workspace[data-page=Idea]>.ws-post,#workspace[data-page=Encyclopedia]>.ws-post{display:inline-block;position:relative;vertical-align:top;width:100%;break-inside:avoid;margin:0 0 14px;padding:18px 54px 15px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(var(--shade-rgb,18,18,23),.28);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 25px rgba(0,0,0,.12);animation:none}
@@ -121,4 +127,42 @@
 .ws-chapter-grid .ws-chapter-card:hover>.ws-item-actions,.ws-chapter-grid .ws-chapter-card:focus-within>.ws-item-actions{opacity:1}
 @media(max-width:620px){.ws-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ws-chapter-grid .ws-chapter-card{min-height:230px}}
 
+/* Workspace navigation stays reachable while scrolling. */
+#workspaceTabs{position:fixed;z-index:10000;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:10px 12px;border:1px solid rgba(255,255,255,.28);border-radius:34px;background:rgba(var(--shade-rgb,18,18,23),.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 36px rgba(0,0,0,.32)}
+#workspaceTabs.ws-hide{display:none!important}
+#reader .reader-layout>#workspaceTabs{z-index:2147483647!important;isolation:isolate;pointer-events:auto}
+#reader .reader-layout>#workspaceTabs~#workspace{position:relative;z-index:0}
+#reader .reader-actions{z-index:2147483646!important;isolation:isolate;pointer-events:auto}
+.reader-actions{z-index:10001!important}
+
+/* Chapter add card and left aligned card copy. */
+.ws-add-chapter-card{display:grid!important;place-items:center;width:190px!important;min-width:190px!important;height:275px!important;min-height:275px!important;flex:0 0 190px!important;padding:0!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(var(--shade-rgb,18,18,23),.3)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
+.ws-add-chapter-card svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.ws-chapter-grid .ws-chapter-card>.ws-char-summary{left:10px!important;right:8px!important;margin-left:0!important;text-align:left!important}
+
+/* Row-first masonry: distribute cards into explicit vertical columns. */
+#workspace[data-page=Idea]>.ws-masonry,#workspace[data-page=Encyclopedia]>.ws-masonry{display:flex;align-items:flex-start;gap:14px;width:100%;column-span:all}
+#workspace[data-page=Idea],#workspace[data-page=Encyclopedia]{column-count:1!important;column-width:auto!important;display:block!important}
+#workspace[data-page=Idea] .ws-masonry-column,#workspace[data-page=Encyclopedia] .ws-masonry-column{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:14px}
+#workspace[data-page=Idea] .ws-masonry-column>.ws-post,#workspace[data-page=Encyclopedia] .ws-masonry-column>.ws-post{display:block;width:100%;margin:0;break-inside:avoid}
+#workspace[data-page=Idea]>.ws-masonry,#workspace[data-page=Encyclopedia]>.ws-masonry{box-sizing:border-box;max-width:100%;overflow:visible}
+#workspace[data-page=Idea] .ws-masonry-column,#workspace[data-page=Encyclopedia] .ws-masonry-column{box-sizing:border-box;min-width:0;max-width:100%}
+#workspace[data-page=Idea] .ws-masonry-column>.ws-post,#workspace[data-page=Encyclopedia] .ws-masonry-column>.ws-post{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){#workspace[data-page=Idea]>.ws-masonry,#workspace[data-page=Encyclopedia]>.ws-masonry{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;min-width:0}#workspace[data-page=Idea]>.ws-masonry.ws-masonry-mobile>.ws-post,#workspace[data-page=Encyclopedia]>.ws-masonry.ws-masonry-mobile>.ws-post{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:15px 42px 12px 12px!important;overflow-wrap:anywhere!important}#workspace[data-page=Idea] .ws-masonry-column,#workspace[data-page=Encyclopedia] .ws-masonry-column{display:contents}}
+@media(max-width:420px){#workspace[data-page=Idea]>.ws-masonry,#workspace[data-page=Encyclopedia]>.ws-masonry{grid-template-columns:minmax(0,1fr)}}
+
+/* Encyclopedia actions stack vertically in the card corner. */
+#workspace[data-page=Encyclopedia] .ws-item-actions{flex-direction:column;align-items:center;gap:4px}
+#workspace[data-page=Encyclopedia] .ws-item-actions button[aria-label^="Delete"]{order:1}
+#workspace[data-page=Encyclopedia] .ws-item-actions button[aria-label^="Edit"]{order:2}
+
+/* Preserve intentional blank lines in timeline information. */
+.ws-timeline-detail-info{white-space:pre-wrap!important}
+.ws-overlay{z-index:100000!important}
+.reader-actions{z-index:100001!important}
+@media(max-width:700px){#workspaceTabs{bottom:12px;max-width:calc(100vw - 16px);gap:5px;padding:8px 9px;border-radius:30px}#workspaceTabs>button{min-height:36px;padding:7px 11px;font-size:.82rem}.ws-add-chapter-card{width:190px!important;min-width:190px!important;height:230px!important;min-height:230px!important;flex-basis:190px!important}}
+
 .ws-integration-note{column-span:all;text-align:center;margin:0 0 18px;color:rgba(255,255,255,.68);font-size:.76rem;letter-spacing:.04em}
+
+#workspace[data-page=Encyclopedia] .ws-post-composer.is-searching{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.14)!important}#workspace[data-page=Encyclopedia] .ws-search-button{width:42px;height:42px;border-radius:50%;margin-left:auto}#workspace[data-page=Encyclopedia] .ws-search-button.active{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.28);box-shadow:inset 0 2px 8px rgba(0,0,0,.2)}#workspace[data-page=Encyclopedia] .ws-post-composer.is-searching .ws-input{flex:1}
+

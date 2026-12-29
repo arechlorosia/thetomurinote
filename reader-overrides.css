@@ -215,6 +215,17 @@ html body #reader .reader-layout::after{display:none!important}
 html body #reader .reader-layout{z-index:2!important}
 html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>#workspace,html body #reader .reader-layout>#story{position:relative!important;z-index:1!important}
 
+/* Align the reader heading and action buttons on one inset top row. */
+@media(min-width:701px){
+  html body #reader .reader-header{display:block!important;min-height:clamp(245px,38vh,300px)!important;padding:0!important;text-align:left!important}
+  html body #reader:not(.is-scrolled) .reader-header .heading{position:absolute!important;top:auto!important;bottom:30px!important;left:50%!important;right:auto!important;width:min(720px,calc(100% - 120px))!important;max-width:none!important;margin:0!important;transform:translateX(-50%)!important;text-align:center!important}
+  html body #reader:not(.is-scrolled) .reader-header .title-row{justify-content:center!important}
+  html body #reader:not(.is-scrolled) .reader-header .reader-subtitle,html body #reader:not(.is-scrolled) .reader-header .reader-window-title{text-align:center!important}
+  html body #reader .reader-header .title-row{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
+  html body #reader .reader-header .title-row .reader-title{display:flex!important;align-items:center!important;grid-column:auto!important}
+  html body #reader .reader-actions{top:18px!important;right:clamp(28px,4vw,56px)!important;align-items:center!important;margin-left:18px!important}
+}
+
 /* Keep every chapter control inside narrow mobile viewports. */
 @media(max-width:700px){
   html body #reader .reader-layout.is-editor-page .reader-toolbar{left:50%!important;right:auto!important;bottom:max(8px,env(safe-area-inset-bottom))!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:4px!important;padding:4px!important;transform:translateX(-50%)!important;overflow:visible!important}
@@ -244,6 +255,27 @@ html body #reader .reader-layout.is-editor-page .reader-toolbar{display:flex!imp
 html body #reader .reader-layout>#workspaceTabs{z-index:1!important}
 html body #reader .reader-layout.is-editor-page .reader-content::before{display:none!important;content:none!important}
 html body #reader .reader-layout.is-editor-page .reader-content{background:transparent!important}
+
+/* Keep workspace navigation and reader actions above all scrolling content. */
+html body #reader{isolation:isolate!important}
+html body #reader .reader-layout{position:relative!important;z-index:2!important;isolation:isolate!important}
+html body #reader .reader-layout>#workspaceTabs{position:fixed!important;z-index:2147483647!important;left:50%!important;right:auto!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 14px))!important;transform:translateX(-50%)!important;pointer-events:auto!important}
+html body #reader .reader-layout>#workspaceTabs~#workspace{position:relative!important;z-index:0!important}
+html body #reader .reader-actions{position:fixed!important;z-index:2147483646!important;pointer-events:auto!important}
+
+/* Workspace tabs stay in flow under the header, then dock while scrolling. */
+html body #reader .reader-layout>#workspaceTabs{position:relative!important;inset:auto!important;z-index:2147483647!important;align-self:center!important;display:flex!important;width:max-content!important;height:auto!important;min-height:0!important;max-height:none!important;max-width:calc(100% - 24px)!important;transform:none!important;margin:0 auto!important;overflow:visible!important;flex:none!important}
+html body #reader.is-scrolled .reader-layout>#workspaceTabs{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 14px))!important;width:max-content!important;height:auto!important;max-width:calc(100vw - 24px)!important;transform:translateX(-50%)!important;margin:0!important;border-radius:999px!important}
+@media(max-width:700px){html body #reader .reader-layout>#workspaceTabs{align-self:flex-start!important;margin-left:12px!important;margin-right:0!important;max-width:calc(100% - 24px)!important;flex-wrap:wrap!important}html body #reader.is-scrolled .reader-layout>#workspaceTabs{left:12px!important;right:auto!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 14px))!important;transform:none!important;margin:0!important}}
+
+/* Compact reader heading belongs to the upper-left of the reader viewport on every desktop size. */
+html body #reader.is-scrolled .reader-title{position:fixed!important;left:28px!important;top:24px!important;right:auto!important;z-index:2147483646!important;display:flex!important;align-items:center!important;gap:10px!important;white-space:nowrap!important;transform:none!important}
+html body #reader.is-scrolled .reader-title:before{position:static!important;flex:0 0 26px!important;width:26px!important;height:26px!important;margin:0!important;transform:none!important;opacity:1!important}
+@media(max-width:700px){html body #reader.is-scrolled .reader-title{left:16px!important;top:max(14px,env(safe-area-inset-top) + 4px)!important;font-size:clamp(17px,2vw,23px)!important}}
+
+/* Workspace navigation is only for the page view and disappears inside editors and dialogs. */
+html body #reader .reader-layout:has(.ws-overlay) #workspaceTabs{display:none!important}
+html body #reader .reader-layout.is-editor-page #workspaceTabs{display:none!important}
 
 /* Let the sharp cover move with the scrolling header, while the blurred cover stays fixed. */
 html body #reader.reader::after{display:block!important;content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(to bottom,rgba(0,0,0,.44) 0%,rgba(0,0,0,.18) 8%,transparent 21%,transparent 79%,rgba(0,0,0,.18) 92%,rgba(0,0,0,.42) 100%)!important;mask:none!important;-webkit-mask:none!important}
