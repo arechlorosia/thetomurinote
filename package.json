@@ -6,8 +6,8 @@
     "dev": "node server.js"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1200.0",
     "@vercel/blob": "^2.0.0",
-    "@vercel/speed-insights": "^2.1.1",
     "sharp": "^0.34.5"
   }
 }
