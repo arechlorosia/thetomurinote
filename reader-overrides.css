@@ -367,3 +367,119 @@ html body #reader .reader-layout>#readerHeader,html body #reader .reader-layout>
 #characterQuickRail.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
 body:not(:has(.reader-layout.is-editor-page)) #characterQuickRail{display:none!important;visibility:hidden!important;pointer-events:none!important}
 
+
+/* Center floating editor panels on narrow mobile screens. */
+@media(max-width:700px){
+  html body #reader .other-panel{
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(86px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;
+    width:min(330px,calc(100vw - 20px))!important;
+    max-width:calc(100vw - 20px)!important;
+    max-height:calc(100dvh - 110px)!important;
+    overflow:auto!important;
+  }
+  html body #reader .character-picker{
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(86px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;
+    width:min(330px,calc(100vw - 20px))!important;
+    max-width:calc(100vw - 20px)!important;
+    max-height:min(56vh,420px)!important;
+  }
+}
+
+/* Keep the mobile character picker independent from the Other panel. */
+@media(max-width:700px){
+  html body #reader .other-panel{
+    left:max(10px,calc((100vw - 330px) / 2))!important;
+    right:auto!important;
+    transform:none!important;
+    overflow:visible!important;
+  }
+  html body #reader .other-panel:has(.character-picker:not(.hidden)){
+    overflow:visible!important;
+  }
+  html body #reader .character-picker{
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(86px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;
+    z-index:2147483647!important;
+    width:min(330px,calc(100vw - 20px))!important;
+    max-width:calc(100vw - 20px)!important;
+    max-height:min(56vh,420px)!important;
+    overflow:auto!important;
+  }
+}
+
+/* Place the mobile character picker above the Other panel with its own layer. */
+@media(max-width:700px){
+  html body #reader .character-picker{
+    position:absolute!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(100% + 8px)!important;
+    top:auto!important;
+    transform:translateX(-50%)!important;
+    z-index:2147483647!important;
+    width:min(330px,calc(100vw - 20px))!important;
+    max-width:calc(100vw - 20px)!important;
+    max-height:min(56vh,420px)!important;
+    overflow:auto!important;
+  }
+}
+
+/* Keep the mobile Other control above the Add picture button. */
+@media(max-width:700px){
+  html body #reader .reader-layout.is-editor-page .reader-toolbar{
+    flex-wrap:nowrap!important;
+  }
+  html body #reader .reader-layout.is-editor-page .reader-toolbar>.other-tool-group{
+    position:absolute!important;
+    right:10px!important;
+    bottom:calc(100% + 4px)!important;
+    width:36px!important;
+    height:36px!important;
+    margin:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body #reader .reader-layout.is-editor-page .reader-toolbar>.other-tool-group .other-button{
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
+  }
+}
+
+/* Let notepad text flow beside uploaded images according to their alignment. */
+html body #reader .reader-content img.story-image{
+  display:inline-block!important;
+  float:none;
+  vertical-align:top!important;
+  margin:20px 12px!important;
+  max-width:100%!important;
+  height:auto!important;
+}
+html body #reader .reader-content img.story-image[data-align="left"]{
+  display:block!important;
+  float:left!important;
+  margin:20px 20px 20px 0!important;
+}
+html body #reader .reader-content img.story-image[data-align="right"]{
+  display:block!important;
+  float:right!important;
+  margin:20px 0 20px 20px!important;
+}
+html body #reader .reader-content img.story-image[data-align="center"]{
+  display:inline-block!important;
+  float:none!important;
+  margin:20px 12px!important;
+}
