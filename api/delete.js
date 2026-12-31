@@ -1,10 +1,8 @@
-import { del } from '@vercel/blob';
+import { deleteObject, keyFromUrl } from '../lib/r2.js';
 import { unlink } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { useBlobStorage } from './storage-mode.js';
-const token=process.env.TMSN_READ_WRITE_TOKEN||process.env.TMSN_BLOB_READ_WRITE_TOKEN||process.env.TMSN||process.env.BLOB_READ_WRITE_TOKEN;
-const storeId=process.env.TMSN_STORE_ID||process.env.BLOB_STORE_ID;
+import { useR2Storage } from './storage-mode.js';
 function urlsOf(asset){if(typeof asset==='string')return [asset];return asset?[asset.display,asset.thumbnail].filter(Boolean):[]}
 function imageUrls(html){return [...String(html||'').matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map(m=>m[1])}
 function referencedIds(value,assets,out=new Set()){
@@ -31,12 +29,15 @@ export default async function handler(req,res){
     usedIds.forEach(id=>{if(/^https?:\/\//i.test(id)){usedUrls.add(id);return}const a=assets[id];if(typeof a==='string')usedUrls.add(a)});
     const removable=[...new Set(candidates)].filter(url=>{
       if(usedUrls.has(url))return false;
-      if(!useBlobStorage){
-        try{const parsed=new URL(url,'http://localhost');return parsed.origin==='http://localhost'&&/^\/local-uploads\/[0-9a-f-]+-(?:display|thumb)\.(?:jpg|avif)$/i.test(parsed.pathname)}catch{return false}
-      }
-      try{const parsed=new URL(url);return parsed.hostname.endsWith('.public.blob.vercel-storage.com')&&parsed.pathname.startsWith('/phosperous-library/images/')}catch{return false}
+      if(!useR2Storage){try{const parsed=new URL(url,'http://localhost');return parsed.origin==='http://localhost'&&/^\/local-uploads\/[0-9a-f-]+-(?:display|thumb)\.(?:jpg|avif)$/i.test(parsed.pathname)}catch{return false}}
+      return Boolean(keyFromUrl(url));
     });
-    let deleted=0;for(const url of removable){if(useBlobStorage)await del(url,{token,storeId});else{const name=basename(new URL(url,'http://localhost').pathname);const dir=fileURLToPath(new URL('../local-uploads/',import.meta.url));await unlink(join(dir,name)).catch(e=>{if(e.code!=='ENOENT')throw e})}deleted++}
+    let deleted=0;
+    for(const url of removable){
+      if(useR2Storage)await deleteObject(keyFromUrl(url));
+      else{const name=basename(new URL(url,'http://localhost').pathname);const dir=fileURLToPath(new URL('../local-uploads/',import.meta.url));await unlink(join(dir,name)).catch(e=>{if(e.code!=='ENOENT')throw e})}
+      deleted++;
+    }
     return res.status(200).json({deleted,requested:removable.length});
-  }catch(e){console.error(e);return res.status(500).json({error:e.message||'Blob cleanup failed'})}
+  }catch(e){console.error(e);return res.status(500).json({error:e.message||'Image cleanup failed'})}
 }

@@ -1,3 +1,7 @@
-// Vercel deployments set VERCEL_ENV to "preview" or "production".
-// `vercel dev` sets it to "development"; ordinary local servers may omit it.
-export const useBlobStorage = process.env.VERCEL_ENV === 'preview' || process.env.VERCEL_ENV === 'production';
+export const useR2Storage = Boolean(
+  process.env.R2_ACCOUNT_ID &&
+  process.env.R2_ACCESS_KEY_ID &&
+  process.env.R2_SECRET_ACCESS_KEY &&
+  process.env.R2_BUCKET_NAME &&
+  process.env.R2_ENDPOINT
+);
