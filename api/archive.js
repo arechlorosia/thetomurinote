@@ -1,5 +1,5 @@
 import { getObject, listObjects, putObject, r2Prefix } from '../lib/r2.js';
-import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { useR2Storage } from './storage-mode.js';
@@ -35,9 +35,6 @@ export default async function handler(req, res) {
           const incomingTime = Date.parse(data.updatedAt || '') || 0;
           if (currentTime > incomingTime) return res.status(409).json({ error: 'Local archive is newer; reload before saving', currentUpdatedAt: current.updatedAt });
           if (richness(current) > richness(data) && richness(data) <= 1) return res.status(409).json({ error: 'Refusing to replace populated local archive with an empty archive' });
-          const backupDir = join(dirname(localArchive), 'local-archive-backups');
-          await mkdir(backupDir, { recursive: true });
-          await copyFile(localArchive, join(backupDir, `archive-${Date.now()}.json`));
         } catch (error) { if (error.code !== 'ENOENT') throw error; }
         await writeFile(localArchive, JSON.stringify(data, null, 2), 'utf8');
         return res.status(200).json({ ok: true, local: true });
@@ -49,7 +46,6 @@ export default async function handler(req, res) {
         const currentTime = Date.parse(current.updatedAt || '') || 0;
         if (currentTime > incomingTime) return res.status(409).json({ error: 'Archive is newer; reload before saving', currentUpdatedAt: current.updatedAt });
         if (richness(current) > richness(data) && richness(data) <= 1) return res.status(409).json({ error: 'Refusing to replace populated archive with an empty archive' });
-        await putObject(`${r2Prefix}archive-backups/${Date.now()}.json`, JSON.stringify(current), 'application/json');
       }
       const saved = await putObject(ARCHIVE_PATH, JSON.stringify(data), 'application/json');
       return res.status(200).json({ ok: true, url: saved.url });

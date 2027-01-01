@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
-  "crons": [{ "path": "/api/archive-backup", "schedule": "0 3 * * *" }],
+  "crons": [{ "path": "/api/archive-backup?daily=1", "schedule": "0 20 * * *" }],
   "rewrites": [
     {
       "source": "/",
